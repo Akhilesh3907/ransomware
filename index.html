@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RansomWatch — Entropy Monitor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+  <!-- ── Animated background grid ── -->
+  <div class="bg-grid"></div>
+  <div class="scanline"></div>
+
+  <div class="shell">
+
+    <!-- ── Header ── -->
+    <header class="header">
+      <div class="header-left">
+        <div class="logo">
+          <span class="logo-icon">⬡</span>
+          <div>
+            <div class="logo-title">RansomWatch</div>
+            <div class="logo-sub">File Entropy Early-Warning System</div>
+          </div>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="pulse-dot" id="pulseDot"></div>
+        <span class="status-label" id="statusLabel">Initializing…</span>
+      </div>
+    </header>
+
+    <!-- ── Stat bar ── -->
+    <section class="stat-bar">
+      <div class="stat-card">
+        <div class="stat-value" id="statTotal">0</div>
+        <div class="stat-name">Events Logged</div>
+      </div>
+      <div class="stat-card alert">
+        <div class="stat-value" id="statSuspicious">0</div>
+        <div class="stat-name">Suspicious Files</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="statSafe">0</div>
+        <div class="stat-name">Safe Files</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="statThreshold">4.5</div>
+        <div class="stat-name">Entropy Threshold</div>
+      </div>
+    </section>
+
+    <!-- ── Control bar ── -->
+    <section class="control-bar">
+      <div class="control-group">
+        <label for="thresholdInput">Threshold</label>
+        <input type="number" id="thresholdInput" min="0" max="8" step="0.1" value="4.5" />
+      </div>
+      <div class="control-group">
+        <label for="folderInput">Watch Folder</label>
+        <input type="text" id="folderInput" placeholder="./watched_folder" />
+      </div>
+      <div class="btn-group">
+        <button class="btn btn-start" id="btnStart" onclick="startMonitor()">▶ Start</button>
+        <button class="btn btn-stop" id="btnStop" onclick="stopMonitor()" disabled>■ Stop</button>
+        <button class="btn btn-clear" onclick="clearAlerts()">⌫ Clear</button>
+      </div>
+    </section>
+
+    <!-- ── Alert table ── -->
+    <section class="table-section">
+      <div class="table-header">
+        <h2 class="table-title">Live File Events</h2>
+        <div class="refresh-info">Auto-refresh every <strong>2s</strong></div>
+      </div>
+
+      <div class="table-wrap">
+        <table id="alertTable">
+          <thead>
+            <tr>
+              <th>Status</th>
+              <th>File Name</th>
+              <th>Entropy</th>
+              <th>Event</th>
+              <th>Timestamp</th>
+              <th>Path</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody">
+            <tr class="empty-row">
+              <td colspan="6">
+                <div class="empty-state">
+                  <div class="empty-icon">◈</div>
+                  <div>Waiting for file events…</div>
+                  <div class="empty-hint">Drop or modify files in the watched folder</div>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ── Entropy legend ── -->
+    <section class="legend">
+      <div class="legend-title">Entropy Reference</div>
+      <div class="legend-items">
+        <div class="legend-item"><span class="dot safe"></span>0 – 3.5 &nbsp;Plain text / structured data</div>
+        <div class="legend-item"><span class="dot warn"></span>3.5 – 4.5 &nbsp;Compressed / binary</div>
+        <div class="legend-item"><span class="dot danger"></span>4.5 – 8.0 &nbsp;Encrypted / ransomware risk</div>
+      </div>
+    </section>
+
+  </div><!-- /shell -->
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
